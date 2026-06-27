@@ -1,0 +1,328 @@
+/* ========== Reset & Base ========== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+/* ========== Custom Titlebar ========== */
+.titlebar {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  background: #181825;
+  -webkit-app-region: drag;
+}
+
+.titlebar-icon {
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.titlebar-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a6adc8;
+  flex: 1;
+}
+
+.titlebar-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #a6adc8;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  -webkit-app-region: no-drag;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.titlebar-close:hover {
+  background: #f38ba8;
+  color: #1e1e2e;
+}
+
+/* ========== Main Container ========== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 30px 30px;
+  height: calc(100vh - 36px);
+  overflow-y: auto;
+}
+
+/* ========== Timer Section ========== */
+.timer-section {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-bottom: 24px;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: #313244;
+  stroke-width: 8;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: #ff6b6b;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 565.49;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s ease, stroke 0.3s ease;
+}
+
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.timer-text {
+  display: block;
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #cdd6f4;
+  letter-spacing: 2px;
+}
+
+.timer-label {
+  display: block;
+  font-size: 13px;
+  color: #6c7086;
+  margin-top: 4px;
+}
+
+/* ========== Controls ========== */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: #ff6b6b;
+  color: #1e1e2e;
+}
+
+.btn-primary:hover {
+  background: #ff8787;
+}
+
+.btn-primary.paused-state {
+  background: #51cf66;
+}
+
+.btn-primary.paused-state:hover {
+  background: #69db7c;
+}
+
+.btn-secondary {
+  background: #313244;
+  color: #cdd6f4;
+}
+
+.btn-secondary:hover {
+  background: #45475a;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========== Mode Selector ========== */
+.mode-selector {
+  display: flex;
+  gap: 6px;
+  background: #181825;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.mode-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #6c7086;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.mode-btn:hover {
+  color: #cdd6f4;
+}
+
+.mode-btn.active {
+  background: #ff6b6b;
+  color: #1e1e2e;
+}
+
+.mode-btn.active.break-active {
+  background: #51cf66;
+}
+
+/* ========== Stats ========== */
+.stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.stat-item {
+  text-align: center;
+  background: #181825;
+  border-radius: 12px;
+  padding: 12px 20px;
+  min-width: 90px;
+}
+
+.stat-number {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff6b6b;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #6c7086;
+  margin-top: 2px;
+}
+
+/* ========== Settings Panel ========== */
+.settings-toggle {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #313244;
+  color: #cdd6f4;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-toggle:hover {
+  background: #45475a;
+}
+
+.settings-panel {
+  width: 100%;
+  background: #181825;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 12px;
+  display: none;
+}
+
+.settings-panel.visible {
+  display: block;
+}
+
+.settings-panel h3 {
+  font-size: 14px;
+  color: #a6adc8;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.setting-row label {
+  font-size: 13px;
+  color: #cdd6f4;
+}
+
+.setting-row input {
+  width: 70px;
+  padding: 6px 10px;
+  border: 1px solid #313244;
+  border-radius: 8px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-size: 14px;
+  text-align: center;
+  font-family: inherit;
+}
+
+.setting-row input:focus {
+  outline: none;
+  border-color: #ff6b6b;
+}
+
+#saveSettingsBtn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ========== Scrollbar ========== */
+.container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: #313244;
+  border-radius: 3px;
+}

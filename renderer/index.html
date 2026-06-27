@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div class="titlebar">
+    <span class="titlebar-icon">🍅</span>
+    <span class="titlebar-title">番茄钟</span>
+    <button class="titlebar-close" id="closeBtn">✕</button>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 进度环 + 计时器 -->
+    <div class="timer-section">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="90"></circle>
+        <circle class="progress-ring-fill" id="progressFill" cx="100" cy="100" r="90"></circle>
+      </svg>
+      <div class="timer-display">
+        <span class="timer-text" id="timerText">25:00</span>
+        <span class="timer-label" id="timerLabel">准备开始</span>
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="btn btn-primary" id="startBtn">开始</button>
+      <button class="btn btn-secondary" id="resetBtn" disabled>重置</button>
+    </div>
+
+    <!-- 模式切换 -->
+    <div class="mode-selector">
+      <button class="mode-btn active" data-mode="focus">🍅 专注</button>
+      <button class="mode-btn" data-mode="shortBreak">☕ 短休</button>
+      <button class="mode-btn" data-mode="longBreak">🌿 长休</button>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-number" id="todayCount">0</span>
+        <span class="stat-label">今日番茄</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="todayMinutes">0</span>
+        <span class="stat-label">专注分钟</span>
+      </div>
+    </div>
+
+    <!-- 设置面板（默认隐藏） -->
+    <div class="settings-panel" id="settingsPanel">
+      <h3>⚙️ 时长设置（分钟）</h3>
+      <div class="setting-row">
+        <label>专注时长</label>
+        <input type="number" id="focusDuration" min="1" max="120" value="25">
+      </div>
+      <div class="setting-row">
+        <label>短休时长</label>
+        <input type="number" id="shortBreakDuration" min="1" max="30" value="5">
+      </div>
+      <div class="setting-row">
+        <label>长休时长</label>
+        <input type="number" id="longBreakDuration" min="1" max="60" value="15">
+      </div>
+      <button class="btn btn-secondary" id="saveSettingsBtn">保存</button>
+    </div>
+
+    <button class="settings-toggle" id="settingsToggle">⚙️</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
